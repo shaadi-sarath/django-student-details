@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+.box{
+    width:350px;
+    margin:auto;
+    margin-top:50px;
+    padding:20px;
+    background-color:rgba(246, 244, 244, 0.337);
+    border-radius:15px;
+}
+
+input{
+    padding:8px;
+    margin:8px;
+    border-radius:5px;
+}
+
+button{
+    padding:8px 15px;
+    border-radius:5px;
+}
+</style>
+</head>
+<body style="
+text-align:center;
+background-image:url('{% static 'loginbg2.jpg' %}');
+background-size:cover;
+background-repeat:no-repeat;
+background-position:center;
+min-height:100vh;
+margin:0;
+">
+<div class="box">
+    <form method="POST">
+        {% csrf_token %}
+        <h1 style="text-decoration:double; color: rgba(107, 107, 236, 0.908);">ENTER THE STUDENT DETAILS</h1>
+        <input type="textbox" placeholder="enter your name" name="username"><br><br>
+        <input type="textbox" placeholder="enter age" name="user-age"><br><br>
+        <button style="background-color: rgb(21, 20, 89); color: antiquewhite;" >Submit</button>
+    </form>
+</div>
+    {% for i in user %}
+    
+        <p style="color: antiquewhite;">name:{{i.name}}</p>
+         <p style="color: antiquewhite;">age:{{i.age}}</p>
+        <button style="background-color: rgba(31, 100, 107, 0.645);">
+            <a href="{% url 'delete' i.id %}" style="color: antiquewhite;">Delete</a>
+        </button>
+        <button style="background-color: rgba(31, 100, 107, 0.645);">
+            <a href="{% url 'update' i.id %}" style="color: antiquewhite;">Update</a>
+        </button>
+    
+    {% endfor %}
+</body>
+</html>

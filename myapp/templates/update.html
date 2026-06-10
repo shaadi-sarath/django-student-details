@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="text-align:center; background-color: rgba(73, 95, 116, 0.671);">
+    <div>
+        <form method='POST'>
+            {% csrf_token %}
+            <input type="text" name="username" value="{{a.name}}"><br><br>
+            <input type="text" name="user-age" value="{{a.age}}"><br><br>
+            <button style="background-color: purple;">Update Details</button>
+        </form>
+    </div>
+</body>
+</html>
